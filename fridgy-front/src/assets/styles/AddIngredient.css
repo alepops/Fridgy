@@ -1,0 +1,187 @@
+.add-ingredient-page {
+  max-width: 720px;
+  margin: 36px auto;
+  /* add horizontal gap so content doesn't hug the edges */
+  padding: 18px 28px;
+  font-family: "Montserrat", sans-serif;
+}
+
+.add-ingredient-page h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  margin: 0 0 6px 0;
+  color: #0b1220;
+}
+
+.card {
+  background: linear-gradient(180deg,#fffefc,#fbfbfb);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 28px 60px rgba(76, 76, 77, 0);
+  border: 1px solid rgba(15,23,42,0.04);
+}
+.card-head .card-sub { color: #6b7280; margin-top:6px; font-size:14px; }
+
+.card-body { margin-top: 16px; }
+
+.form-row { margin-bottom: 14px; }
+.form-row label { display:block; font-weight:700; margin-bottom:8px; color:#374151; letter-spacing:0.4px; }
+.form-row input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #e6e9ef; font-size:14px; background: #fff; }
+
+/* specific sizing: name input slightly narrower, symbol input compact */
+.input-name { max-width: 520px; }
+.input-symbol { width: 100px; max-width: 100px; padding: 8px 10px; text-align: left; }
+
+@media (max-width: 640px) {
+  .input-name, .input-symbol { width: 100%; max-width: 100%; }
+}
+
+
+.form-actions { display:flex; gap:12px; align-items:center; margin-top:12px; }
+.btn-primary { background:#0b1220; color:#fff; padding:10px 14px; border-radius:10px; border:none; font-weight:700; box-shadow: 0 12px 30px rgba(11,18,28,0.08); }
+.btn-ghost { background:transparent; border:1px solid rgba(11,18,32,0.06); padding:8px 12px; border-radius:10px; }
+
+.message { color:#9b2c2c; margin-top:10px; }
+
+.requests-list { margin-top:28px; }
+.requests-list h2 { font-size:18px; margin-bottom:10px; color:#0b1220; }
+.muted { color:#6b7280; }
+.request-card { background:#fff; border:1px solid #eef2f6; padding:12px; border-radius:10px; margin-bottom:12px; box-shadow: 0 8px 20px rgba(11,18,28,0.04); }
+.request-card { position: relative; padding:8px; min-height:48px; display:block; font-size:13px; border-radius:12px; }
+.request-card { background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(250,250,250,0.82)); border: 1px solid rgba(255,255,255,0.65); backdrop-filter: blur(8px) saturate(120%); box-shadow: 0 10px 24px rgba(11,18,28,0.06); transition: transform 160ms ease, box-shadow 160ms ease; }
+/* subtle inner highlight for liquid-crystal effect */
+.request-card::before { content: ""; position: absolute; inset: 0; border-radius: 12px; pointer-events: none; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); }
+.request-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.request-name { font-weight:700; color:#111827; }
+.request-symbol { font-size:18px; }
+.request-meta { color:#6b7280; font-size:13px; }
+.request-admin { margin-top:8px; color:#374151; }
+
+
+/* make request cards slightly smaller */
+.request-card { padding: 8px; font-size: 13px; }
+.request-head { gap: 8px; }
+.request-name { font-weight: 700; font-size: 13px; }
+.request-symbol { font-size: 15px; }
+
+@media (max-width: 640px) {
+  .request-card { padding: 10px; }
+}
+
+/* reuse styles for admin accept page cards */
+.accept-request-card { background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,250,0.85)); border:1px solid rgba(255,255,255,0.6); border-radius:10px; padding:10px; margin-bottom:12px; position:relative; box-shadow: 0 8px 20px rgba(11,18,28,0.04); }
+.accept-request-card h3 { margin:0 0 8px 0; }
+
+/* Admin accept/reject controls inside request cards */
+.accept-request-card p { color: #374151; margin: 6px 0; font-size: 14px; }
+.accept-request-card textarea { width: 100%; min-height: 64px; padding: 10px 12px; border-radius: 8px; border: 1px solid #e6e9ef; background: #fff; resize: vertical; font-family: inherit; font-size: 14px; color: #0b1220; margin-bottom: 10px; }
+.accept-request-card .accept-actions { display:flex; gap:10px; justify-content:flex-start; align-items:center; }
+.accept-request-card button { padding: 8px 12px; border-radius: 8px; border: none; cursor: pointer; font-weight:700; font-size: 13px; transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms; }
+.accept-request-card button:active { transform: translateY(1px) scale(0.995); }
+.accept-request-card button:focus { outline: 3px solid rgba(11,18,28,0.06); outline-offset: 2px; }
+.accept-request-card .approve { background: linear-gradient(180deg,#10b981,#059669); color: #fff; box-shadow: 0 10px 26px rgba(16,185,129,0.12); border: 1px solid rgba(255,255,255,0.12); }
+.accept-request-card .approve:hover { filter:brightness(1.02); }
+.accept-request-card .reject { background: transparent; color:#111827; border: 1px solid rgba(17,24,39,0.06); }
+.accept-request-card .reject:hover { background: rgba(249,115,115,0.06); }
+
+/* small visual variations depending on status (keep subtle) */
+.accept-request-card.approved { border-color: rgba(52,211,153,0.18); }
+.accept-request-card.rejected { border-color: rgba(248,113,113,0.12); opacity: 0.98; }
+.accept-request-card.pending { border-color: rgba(107,114,128,0.06); }
+
+/* compact symbol pill used next to ingredient name */
+.symbol-pill { background: rgba(11,18,28,0.04); border: 1px solid rgba(11,18,28,0.04); padding: 4px 8px; border-radius: 8px; margin-left:8px; font-size:14px; line-height:1; cursor: default; }
+
+@media (max-width: 640px) {
+  .accept-request-card textarea { min-height: 56px; }
+  .accept-request-card .accept-actions { flex-direction: column; align-items: stretch; }
+  .accept-request-card button { width: 100%; }
+}
+
+
+/* emoji preview and compact layout */
+.symbol-row { display:flex; align-items:center; gap:16px; }
+.symbol-preview { width:56px; height:56px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; background:#f8fafc; border:1px solid #eef2f6; font-size:24px; color:#374151; }
+.input-symbol { width:88px; max-width:88px; padding:8px 10px; text-align:left; }
+
+/* a thin divider under the card header for elegance */
+.card-head { border-bottom: 1px solid rgba(15,23,42,0.04); padding-bottom:12px; margin-bottom:10px; }
+
+/* Manage Ingredients section */
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.ingredient-item {
+  background: #fff;
+  border: 1px solid rgba(15,23,42,0.06);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(11,18,32,0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ingredient-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(11,18,32,0.08);
+}
+
+.ingredient-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.ingredient-symbol {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.ingredient-name {
+  font-weight: 600;
+  color: #111827;
+  font-size: 14px;
+}
+
+.delete-ingredient-btn {
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 8px;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.delete-ingredient-btn:hover:not(:disabled) {
+  background: rgba(255,0,0,0.04);
+  color: #b91c1c;
+}
+
+.delete-ingredient-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.delete-ingredient-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .ingredients-grid {
+    grid-template-columns: 1fr;
+  }
+}

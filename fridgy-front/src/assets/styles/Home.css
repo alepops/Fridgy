@@ -1,0 +1,407 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;500;700&display=swap');
+
+/* ==========================
+   Layout general (Vogue-inspired)
+   ========================== */
+.home {
+  min-height: 100vh;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: url('/images/loginbackground.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #111827;
+  text-align: center;
+  /* extra top padding so fixed navbar doesn't overlap content */
+  padding: 96px 20px 72px;
+  position: relative;
+  overflow: visible;
+  cursor: default;
+}
+
+/* small decorative photo in the top-left corner */
+.corner-photo {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 320px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  
+  z-index: 1; /* sit under page content */
+  opacity: 0.98;
+}
+/* Corner photos are commented out for now. To restore, remove this comment block
+/* ==========================
+   Top actions (minimal) and ingredient list
+   ========================== */
+.top-buttons {
+  /* fixed liquid-glass navbar centered at top */
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  max-width: 1100px;
+  padding: 8px 14px;
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0.18));
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 8px 24px rgba(12,18,28,0.06);
+}
+
+.top-buttons button {
+  background: transparent;
+  border: 1px solid transparent; /* border will appear on hover */
+  color: #374151;
+  font-weight: 600;
+  padding: 6px 10px;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: border-color 180ms ease, color 180ms ease, transform 120ms ease, box-shadow 180ms ease;
+  box-sizing: border-box;
+}
+.top-buttons button:hover,
+.top-buttons button:focus-visible {
+  color: #111827;
+  border-color: rgba(11,18,32,0.08);
+  transform: translateY(-2px);
+  /* subtle outer shadow + inner light edge */
+  box-shadow: 0 10px 20px rgba(11,18,32,0.06), inset 0 0 0 1px rgba(255,255,255,0.65);
+  /* gentle light tint so the inner edge reads as a light band */
+  background: rgba(255,255,255,0.35);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: #374151;
+}
+
+.vogue-title { font-family: 'Playfair Display', serif; font-size: 56px; letter-spacing: 2px; text-transform: uppercase; color: #0b1220; margin: 20px 0 18px; }
+
+.fridge {
+  max-width: 900px;
+  margin: 20px auto 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+}
+
+.food-button {
+  background: #fff;
+  border: 1px solid rgba(15,23,42,0.08);
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-size: 11px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: visible;
+}
+
+.food-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), transparent 50%);
+  pointer-events: none;
+}
+
+.food-button:hover { 
+  transform: scale(1.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  border-color: rgba(15,23,42,0.12);
+}
+
+.food-button.selected {
+  background: #e5e7eb;
+  border-color: #d1d5db;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transform: scale(1.05);
+}
+
+.food-button.selected .food-name {
+  color: #374151;
+  font-weight: 700;
+}
+
+.food-button.selected .food-emoji {
+  filter: none;
+}
+
+.food-button:active {
+  transform: scale(0.95);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+.food-bullet { display: none; }
+.food-emoji { 
+  font-size: 28px; 
+  line-height: 1; 
+  display: block;
+  text-align: center;
+  filter: none;
+}
+.food-name { 
+  color: #374151; 
+  font-weight: 600; 
+  font-size: 10px;
+  line-height: 1.2;
+  text-shadow: none;
+  max-width: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================
+   Recipe & other buttons
+   ========================== */
+.generate-button {
+  margin-top: 18px;
+  background: #0b1220;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+/* make the ingredient bubbles slightly larger on medium+ screens */
+@media (min-width: 900px) {
+  .food-button { 
+    width: 75px; 
+    height: 75px; 
+  }
+  .food-emoji { font-size: 30px; }
+  .food-name { font-size: 10px; max-width: 70px; }
+}
+
+.generate-button:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(11,18,32,0.12); }
+
+.generate-button:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.export-pdf-button {
+  margin-top: 10px;
+  background: #28a745;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.export-pdf-button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(40,167,69,0.3); }
+
+.timer-section {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.timer-section label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.timer-section input {
+  width: 60px;
+  padding: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.timer-section button {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.timer-section button:hover {
+  background: #0056b3;
+}
+
+.timer-section button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.timer-section p {
+  font-size: 16px;
+  font-weight: bold;
+  color: #d9534f;
+}
+
+/* ==========================
+   Recipe card
+   ========================== */
+.recipe-card {
+  margin-top: 28px;
+  padding: 20px 24px;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid rgba(15,23,42,0.06);
+  box-shadow: 0 22px 48px rgba(11,18,32,0.08);
+  max-width: 840px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+  line-height: 1.6;
+  /* use the same font as the page title (.title) */
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.recipe-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  color: #0b1220;
+}
+
+.recipe-text { white-space: pre-wrap; font-size: 15px; color: #172033; }
+.recipe-heading { display:flex; align-items:center; gap:10px; margin:12px 0 6px; }
+.recipe-bullet { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; background:#f3f4f6; color:#6b7280; font-weight:700; }
+.recipe-heading-text { /* use Montserrat like the page title for consistency */
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-weight: 700;
+  font-size: 18px;
+  color: #0b1220;
+}
+.recipe-line { margin:4px 0; color:#374151; }
+.recipe-empty { height:8px; }
+
+/* ==========================
+   Animations
+   ========================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* small symbol pill used to show emoji only inside a button */
+.symbol-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  min-width: 36px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.06);
+  background: #fff;
+  font-size: 18px;
+  margin-left: 8px;
+}
+
+/* ========================== */
+
+.unauth-hero{
+  /* full-bleed hero so image covers the entire viewport */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: #000;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+}
+
+.unauth-hero.has-image{
+  background-image: url('/src/images/hero.jpg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.unauth-content{
+  /* slightly narrower semi-transparent hero panel */
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+  backdrop-filter: blur(4px);
+  padding: 36px 28px;
+  min-height: 300px;
+  border-radius: 12px;
+  /* semi-transparent panel so background image shows through */
+  background: rgba(255,255,255,0.72);
+  box-shadow: 0 10px 28px rgba(2,6,23,0.10);
+  border: none;
+  color: #0f172a; /* dark text for readability */
+}
+
+.unauth-content h1{ font-size:50px; margin:7px 0 25px 0; color: #0b1220 }
+.unauth-content h2{ font-size:16px; margin:0 0 5px 0; color:#374151 }
+.unauth-content h4{ margin:0 0 40px 0; color:#4b5563 }
+
+.unauth-top-actions{
+  display:flex;
+  flex-direction: column; /* stack buttons vertically under the text */
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+.unauth-top-actions button{
+  padding:10px 20px;
+  border-radius:10px;
+  border: none;
+  cursor:pointer;
+  color: #fff;
+  background: linear-gradient(90deg, #080d19, #101114);
+  font-family: 'Arial';
+  box-shadow: 0 12px 30px rgba(47,107,255,0.14);
+  font-weight: 400;
+  font-size: 18px;
+  min-width: 220px;
+  letter-spacing: 0.5px;
+}
+.unauth-top-actions button:hover{ transform: translateY(-3px); }
+
+@media (max-width:960px){
+  .unauth-content{ padding:20px }
+  .unauth-content h1{ font-size:36px }
+}
+
+@media (max-width:480px){
+  .unauth-top-actions{ justify-content:center }
+  .unauth-content h1{ font-size:28px }
+  .unauth-content h2{ font-size:16px }
+}

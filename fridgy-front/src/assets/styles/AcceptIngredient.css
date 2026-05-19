@@ -1,0 +1,155 @@
+/* AcceptIngredient.css — styles specific to the admin approve/reject page
+   Keeps the liquid-crystal / Vogue aesthetic and provides usable admin controls.
+*/
+
+.accept-page {
+  max-width: 980px;
+  margin: 28px auto;
+  /* match AddIngredient horizontal gap */
+  padding: 18px 28px;
+  font-family: "Montserrat", sans-serif;
+  color: #0b1220;
+}
+
+/* page header */
+.page-head { margin-bottom: 18px; }
+.page-head h1 { font-family: 'Playfair Display', serif; font-size: 34px; margin: 0 0 6px 0; }
+.page-head .page-sub { color: #6b7280; margin: 0; font-size: 14px; }
+.small-muted { color: #6b7280; font-size: 13px; }
+
+/* grids for pending and past requests */
+.pending-grid, .past-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+
+/* Card visual for each request (liquid-crystal / frosted glass) */
+.accept-request-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(248,248,249,0.87));
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.62);
+  box-shadow: 0 14px 40px rgba(11,18,28,0.06);
+  backdrop-filter: blur(8px) saturate(120%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.accept-request-card:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(11,18,28,0.08); }
+
+.accept-request-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* symbol pill next to the ingredient name */
+.symbol-pill {
+  background: rgba(11,18,28,0.04);
+  border: 1px solid rgba(11,18,28,0.04);
+  padding: 4px 8px;
+  border-radius: 8px;
+  margin-left: 6px;
+  font-size: 14px;
+  line-height: 1;
+  cursor: default;
+}
+
+.accept-request-card p { color: #323334; margin: 6px 0; font-size: 14px; }
+
+/* admin-textarea used in markup (keeps textarea style consistent) */
+.admin-textarea, .accept-request-card textarea {
+  width: 100%;
+  min-height: 72px;
+  padding: 5px 2px;
+  border-radius: 10px;
+  border: 1px solid #e6e9ef;
+  background: #fff;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 14px;
+  color: #0b1220;
+  margin-bottom: 12px;
+}
+
+/* Action buttons row */
+.accept-request-card .accept-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.accept-request-card button {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms;
+}
+.accept-request-card button:active { transform: translateY(1px) scale(0.997); }
+.accept-request-card button:focus { outline: 3px solid rgba(11,18,28,0.06); outline-offset: 2px; }
+
+/* Approve = subtle green gradient */
+.accept-request-card .approve {
+  /* primary action should be a classic black button with white text */
+  background: #0b1220; /* deep near-black used across the app */
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(11,18,28,0.12);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.accept-request-card .approve:hover { filter: brightness(1.04); }
+
+/* Reject = ghost button with warm hover */
+.accept-request-card .reject {
+  background: transparent;
+  color: #111827;
+  border: 1px solid rgba(17,24,39,0.06);
+}
+.accept-request-card .reject:hover { background: rgba(249,115,115,0.06); }
+
+/* make reject a subtle red-outline to contrast the black approve button */
+.accept-request-card .reject { border-color: rgba(248,113,113,0.12); }
+.accept-request-card .reject:hover { background: rgba(248,113,113,0.06); }
+
+/* Status dot in the top-right corner */
+.status-dot { position:absolute; top:10px; right:10px; width:12px; height:12px; border-radius:50%; box-shadow: 0 6px 14px rgba(11,18,28,0.12); border: 2px solid rgba(255,255,255,0.7); }
+.status-dot.approved { background: #34d399; }
+.status-dot.rejected { background: #f87171; }
+.status-dot.pending { background: rgba(107,114,128,0.16); }
+
+/* subtle border color variations for cards based on status */
+.accept-request-card.approved { border-color: rgba(52,211,153,0.16); }
+.accept-request-card.rejected { border-color: rgba(248,113,113,0.12); }
+.accept-request-card.pending { border-color: rgba(107,114,128,0.06); }
+
+/* compact layout tweaks */
+@media (max-width: 720px) {
+  .accept-page { padding: 12px 16px; }
+  .accept-request-card { padding: 12px; }
+  .accept-request-card textarea { min-height: 56px; }
+  .accept-request-card .accept-actions { flex-direction: column; align-items: stretch; }
+  .accept-request-card button { width: 100%; }
+}
+
+/* small helper for the "Go to HomePage" button if present */
+.page-actions { display:flex; gap:10px; margin-top: 16px; }
+.page-actions button { padding: 8px 12px; border-radius: 10px; border: 1px solid rgb(13, 12, 12); background: #0b1220; /* deep near-black used across the app */
+  color: #ffffff; }
+
+/* trash button for deleting previous requests */
+.trash-btn {
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 8px;
+  color: #6b7280;
+  cursor: pointer;
+}
+.trash-btn:hover { background: rgba(255,0,0,0.04); color: #b91c1c; }
+.trash-btn svg { display: block; }

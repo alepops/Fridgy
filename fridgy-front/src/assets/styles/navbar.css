@@ -1,0 +1,33 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgb(166, 31, 31);
+}
+
+.navbar a {
+  text-decoration: none;
+  color: rgb(170, 196, 0);
+  font-weight: 500;
+  margin: 0 0.75rem;
+}
+
+.navbar a:hover {
+  color: #38bdf8;
+}
+
+.scroll-text {
+  cursor: pointer;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.scroll-text:hover {
+  color: #22d3ee;
+}
